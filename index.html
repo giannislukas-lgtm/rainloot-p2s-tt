@@ -262,6 +262,11 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
   ttq.load('DCR5L63C77U5DT9CJ22G');
   ttq.page();
+  ttq.track('ViewContent', {
+    contents: [{ content_id: 'rainloot-p2s', content_type: 'product', content_name: 'Rainloot Paid to Scroll' }],
+    value: 12,
+    currency: 'USD'
+  });
 }(window, document, 'ttq');
 </script>
 <!-- TikTok Pixel Code End -->
@@ -562,7 +567,14 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       url.searchParams.set('ttclid', ttclid);
       url.searchParams.set('s2', ttclid);
     }
-    location.href = url.href;
+    if (window.ttq) {
+      ttq.track('ClickButton', {
+        contents: [{ content_id: 'rainloot-p2s', content_type: 'product', content_name: 'Rainloot Paid to Scroll' }],
+        value: 12,
+        currency: 'USD'
+      });
+    }
+    setTimeout(function(){ location.href = url.href; }, 300);
   }
   document.getElementById('claimBtn').addEventListener('click', go);
   var mainCta = document.getElementById('mainCta');
